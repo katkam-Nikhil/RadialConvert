@@ -1,0 +1,4 @@
+# Build outputs (can be rebuilt anytime with build.ps1)
+dist/*.pdb
+scratch_test_run/
+*.log

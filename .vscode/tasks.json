@@ -1,0 +1,50 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Build RadialConvert",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}\\build.ps1"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "Run Conversion Tests",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-STA",
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}\\tests\\Run-ConversionTests.ps1"
+      ],
+      "group": "test",
+      "dependsOn": "Build RadialConvert"
+    },
+    {
+      "label": "Install & Launch RadialConvert",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}\\Install-RadialConvert.ps1"
+      ],
+      "dependsOn": "Build RadialConvert"
+    }
+  ]
+}
